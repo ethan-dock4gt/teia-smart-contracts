@@ -35,12 +35,12 @@ class HarbergerToken(sp.Contract):
         # The Harberger fee in per mile
         fee=sp.TNat,
         # The Harberger fee recipient
-        fee_recipient=sp.TAddress,
+        recipient=sp.TAddress,
         # The deadline for the next fee payment
         next_payment=sp.TTimestamp,
         # Flag that indicates if the token is currently on a Dutch auction
         auction=sp.TBool).layout(
-            ("price", ("fee", ("fee_recipient", ("next_payment", "auction")))))
+            ("price", ("fee", ("recipient", ("next_payment", "auction")))))
 
     def __init__(self, administrator, metadata):
         """Initializes the contract.
@@ -154,7 +154,7 @@ class HarbergerToken(sp.Contract):
             arg=sp.record(
                 price=params.price,
                 fee=params.fee,
-                fee_recipient=params.creator,
+                recipient=params.creator,
                 next_payment=sp.now,
                 auction=False),
             amount=sp.mutez(0),

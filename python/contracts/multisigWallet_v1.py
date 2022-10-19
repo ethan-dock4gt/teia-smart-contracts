@@ -1,4 +1,4 @@
-"""A multisg / mini-DAO contract.
+"""A multisig / mini-DAO contract.
 
 Users of the wallet can add their own proposals and vote proposals added by
 other users. The proposals can be executed when the number of minimum positive
